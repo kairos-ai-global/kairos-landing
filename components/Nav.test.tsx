@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({
 describe('Nav', () => {
   it('renders the brand and the CTA from content', () => {
     render(<Nav content={es} locale="es" />)
-    expect(screen.getByRole('img', { name: 'Kairos' })).toBeInTheDocument()
+    expect(screen.getByText('Kairos')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: es.nav.cta })).toHaveAttribute('href', '#contact')
   })
 
