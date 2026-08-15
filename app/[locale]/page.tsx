@@ -5,6 +5,7 @@ import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import { Hero } from '@/components/sections/Hero'
 import { Partners } from '@/components/sections/Partners'
+import { Statement } from '@/components/sections/Statement'
 
 export default async function LandingPage({
   params,
@@ -21,6 +22,7 @@ export default async function LandingPage({
       <main id="main">
         <Hero content={content} />
         <Partners content={content} />
+        <Statement content={content} />
       </main>
       <Footer content={content} locale={locale} />
     </>
