@@ -63,6 +63,9 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  // Unreachable with dynamicParams=false; kept as defence in depth. If an
+  // in-locale notFound() ever becomes reachable, this still can't style or
+  // lang it correctly — that needs Next's experimental global-not-found.tsx.
   if (!isLocale(locale)) notFound()
   return (
     <html lang={locale} className={`${geist.variable} ${geistMono.variable}`}>
