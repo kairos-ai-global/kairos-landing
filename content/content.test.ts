@@ -43,6 +43,15 @@ describe('content dictionaries', () => {
     }
   })
 
+  it('keeps the statement tail joinable to the accent phrase', () => {
+    // Statement renders one span per word and inserts a space between them,
+    // so a tail like "." would render detached as "weeks ." with a gap.
+    for (const [name, dict] of [['es', es], ['en', en]] as const) {
+      expect(dict.statement.tail.startsWith(' '), `${name} tail needs a leading space`).toBe(true)
+      expect(dict.statement.tail.trim().length, `${name} tail needs a real word`).toBeGreaterThan(1)
+    }
+  })
+
   it('exposes exactly four how-it-works callouts', () => {
     expect(es.how.callouts).toHaveLength(4)
     expect(en.how.callouts).toHaveLength(4)

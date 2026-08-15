@@ -8,7 +8,7 @@ describe('Hero', () => {
   it('renders the full headline as one heading', () => {
     render(<Hero content={es} />)
     const heading = screen.getByRole('heading', { level: 1 })
-    expect(heading).toHaveTextContent('Sistemas de IA que entienden tu operación.')
+    expect(heading).toHaveTextContent('El discovery de tu operación, en una conversación.')
   })
 
   it('puts the accent word in its own element so only it is coloured', () => {
@@ -25,18 +25,18 @@ describe('Hero', () => {
     )
   })
 
-  it('links the secondary CTA to the how-it-works section', () => {
+  it('links the secondary CTA to the product tour', () => {
     render(<Hero content={es} />)
     expect(screen.getByRole('link', { name: es.hero.ctaSecondary })).toHaveAttribute(
       'href',
-      '#how',
+      '#product',
     )
   })
 
   it('renders English content when given the English dictionary', () => {
     render(<Hero content={en} />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'AI systems that understand your operation.',
+      "Your operation's discovery, in one conversation.",
     )
   })
 })

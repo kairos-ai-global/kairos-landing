@@ -18,6 +18,29 @@ export interface SiteContent {
    */
   partners: { kicker: string; items: Array<{ name: string; logo: string }> }
   statement: { lead: string; accent: string; tail: string }
+  /**
+   * The product tour. Each step pairs a real screenshot of Kairos Discovery
+   * with a plain-language description of what that screen does.
+   *
+   * `image` points at a file in public/product. `alt` describes the screen
+   * for anyone who cannot see it, so it carries the same information the
+   * screenshot does rather than repeating the step title.
+   */
+  product: {
+    kicker: string
+    title: string
+    sub: string
+    steps: Array<{
+      step: string
+      title: string
+      body: string
+      image: string
+      /** Intrinsic pixel size of `image`. Wrong values cause layout shift. */
+      width: number
+      height: number
+      alt: string
+    }>
+  }
   how: {
     kicker: string
     title: string

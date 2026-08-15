@@ -30,7 +30,7 @@ export function Hero({ content }: { content: SiteContent }) {
           <a className="cta" href="#contact">
             {hero.ctaPrimary}
           </a>
-          <a className="cta cta-ghost" href="#how">
+          <a className="cta cta-ghost" href="#product">
             {hero.ctaSecondary}
           </a>
         </Reveal>
