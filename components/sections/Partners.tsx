@@ -10,7 +10,7 @@ export function Partners({ content }: { content: SiteContent }) {
     <section className={styles.partners}>
       <div className="wrap">
         <Reveal>
-          <p className={styles.kicker}>{partners.kicker}</p>
+          <p className={styles.partnersKicker}>{partners.kicker}</p>
           <ul className={styles.names}>
             {partners.names.map((name) => (
               <li key={name} className={styles.name}>
