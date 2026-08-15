@@ -1,6 +1,8 @@
+import { notFound } from 'next/navigation'
 import { getContent } from '@/content'
 import { isLocale } from '@/lib/locales'
-import { notFound } from 'next/navigation'
+import { Nav } from '@/components/Nav'
+import { Footer } from '@/components/Footer'
 
 export default async function LandingPage({
   params,
@@ -11,5 +13,11 @@ export default async function LandingPage({
   if (!isLocale(locale)) notFound()
   const content = getContent(locale)
 
-  return <main>{content.hero.titleAccent}</main>
+  return (
+    <>
+      <Nav content={content} locale={locale} />
+      <main id="main" />
+      <Footer content={content} locale={locale} />
+    </>
+  )
 }

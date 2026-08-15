@@ -1,0 +1,8 @@
+.footer{background:var(--bg-alt);border-top:1px solid var(--hair);padding:54px 0 40px;}
+.inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  font-size:13px;color:var(--ink-3);}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);
+  font-weight:800;font-size:16px;color:var(--ink);letter-spacing:-.02em;}
+.mark{height:17px;width:17px;color:var(--brand);}
+.tagline{color:var(--ink-3);}
+.site{color:var(--accent);font-weight:500;}
