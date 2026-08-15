@@ -7,6 +7,21 @@ test('Spanish page renders the hero and every section', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText(es.hero.titleAccent)
   await expect(page.locator('#how')).toBeVisible()
   await expect(page.locator('#contact')).toBeVisible()
+
+  // Partners and Pillars wrap their content in <Reveal>, which starts every
+  // element at opacity:0 and only flips to opacity:1 once an
+  // IntersectionObserver fires on scroll (see components/motion/Reveal.tsx
+  // and the .reveal rule in app/globals.css). This test isn't exercising
+  // scroll behaviour, so it deliberately does not scroll to bring those
+  // sections into view. The content is still fully attached to the DOM at
+  // opacity 0, so toContainText() (a textContent check, not a rendered-
+  // visibility check) proves each section actually rendered its real copy
+  // without coupling the assertion to scroll position or animation timing.
+  await expect(page.locator('main')).toContainText(es.partners.kicker)
+  await expect(page.locator('main')).toContainText(es.statement.accent)
+  for (const pillar of es.pillars) {
+    await expect(page.locator('main')).toContainText(pillar.title)
+  }
 })
 
 test('English page renders English copy', async ({ page }) => {
@@ -18,11 +33,13 @@ test('locale toggle switches language', async ({ page }) => {
   await page.goto('/es')
   // Nav and Footer each render a LocaleToggle, so a bare
   // getByRole('link', { name: 'English' }) matches twice and Playwright's
-  // strict mode throws. The Nav's <header> is the only <header> that is a
-  // direct child of <body> (Hero also renders a <header>, but it is nested
-  // inside <main>), so this scopes to the nav's toggle specifically rather
-  // than picking whichever instance happens to be first in the DOM.
-  await page.locator('body > header').getByRole('link', { name: 'English' }).click()
+  // strict mode throws. A top-level <header> maps to the ARIA "banner"
+  // landmark; Hero also renders a <header>, but it is nested inside <main>
+  // and so does NOT get the banner role. getByRole('banner') therefore
+  // selects the Nav specifically, semantically rather than by DOM-nesting
+  // accident, and keeps working even if Nav is later wrapped in another
+  // element.
+  await page.getByRole('banner').getByRole('link', { name: 'English' }).click()
   await expect(page).toHaveURL(/\/en$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText(en.hero.titleAccent)
 })
@@ -32,6 +49,29 @@ test('root negotiates to English for an English browser', async ({ browser }) =>
   const page = await context.newPage()
   await page.goto('/')
   await expect(page).toHaveURL(/\/en$/)
+  await context.close()
+})
+
+// The English-only case above would still pass even if negotiation were
+// broken to always redirect to /en, since Spanish is also the default
+// fallback and every case that expects /en is silent about that. These two
+// companions prove the Accept-Language header is actually being read: a
+// genuinely Spanish browser must land on /es via the matched branch, and an
+// unrelated locale must land on /es via the fallback branch, not by
+// accident.
+test('root negotiates to Spanish for a Spanish browser', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'es-ES' })
+  const page = await context.newPage()
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/es$/)
+  await context.close()
+})
+
+test('root falls back to Spanish for an unrelated browser locale', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'fr-FR' })
+  const page = await context.newPage()
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/es$/)
   await context.close()
 })
 
