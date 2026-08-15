@@ -8,6 +8,7 @@ import { Partners } from '@/components/sections/Partners'
 import { Statement } from '@/components/sections/Statement'
 import { HowItWorks } from '@/components/sections/HowItWorks'
 import { Pillars } from '@/components/sections/Pillars'
+import { Contact } from '@/components/sections/Contact'
 
 export default async function LandingPage({
   params,
@@ -27,6 +28,7 @@ export default async function LandingPage({
         <Statement content={content} />
         <HowItWorks content={content} />
         <Pillars content={content} />
+        <Contact content={content} />
       </main>
       <Footer content={content} locale={locale} />
     </>
