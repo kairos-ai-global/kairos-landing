@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   checkRateLimit,
   resetRateLimit,
@@ -10,6 +10,14 @@ import {
 
 beforeEach(() => {
   resetRateLimit()
+})
+
+// Restore here, not with a trailing warn.mockRestore() inside each test: a
+// failing assertion aborts the test body, so an inline restore would be
+// skipped and the console.warn spy would leak into every later test in the
+// file, turning one real failure into a cascade of confusing ones.
+afterEach(() => {
+  vi.restoreAllMocks()
 })
 
 describe('checkRateLimit', () => {
@@ -47,7 +55,7 @@ describe('checkRateLimit', () => {
   })
 
   it('evicts the oldest bucket and RECORDS the new key once the cap is hit', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
 
     for (let i = 0; i < MAX_TRACKED_KEYS; i++) {
       expect(checkRateLimit(`key-${i}`, 1000)).toBe(true)
@@ -65,12 +73,10 @@ describe('checkRateLimit', () => {
       expect(checkRateLimit('overflow-key', 1000)).toBe(true)
     }
     expect(checkRateLimit('overflow-key', 1000)).toBe(false)
-
-    warn.mockRestore()
   })
 
   it('evicts the OLDEST key, not an arbitrary one', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
 
     // key-0 is inserted first, so it is the oldest resident.
     for (let i = 0; i < MAX_TRACKED_KEYS; i++) checkRateLimit(`key-${i}`, 1000)
@@ -88,8 +94,6 @@ describe('checkRateLimit', () => {
     }
     // The newest key was NOT evicted: its exhausted bucket survived.
     expect(checkRateLimit(`key-${MAX_TRACKED_KEYS - 1}`, 1000)).toBe(false)
-
-    warn.mockRestore()
   })
 
   it('warns exactly once when the cap is first reached', () => {
@@ -103,11 +107,10 @@ describe('checkRateLimit', () => {
     checkRateLimit('overflow-c', 1000)
 
     expect(warn).toHaveBeenCalledTimes(1)
-    warn.mockRestore()
   })
 
   it('recovers to normal capacity once the flood stops and windows expire', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
 
     for (let i = 0; i < MAX_TRACKED_KEYS; i++) checkRateLimit(`key-${i}`, 1000)
     expect(bucketCount()).toBe(MAX_TRACKED_KEYS)
@@ -115,7 +118,5 @@ describe('checkRateLimit', () => {
     // One call past the window sweeps every stale bucket before recording.
     expect(checkRateLimit('after-flood', 1000 + WINDOW_MS + 1)).toBe(true)
     expect(bucketCount()).toBe(1)
-
-    warn.mockRestore()
   })
 })

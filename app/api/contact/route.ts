@@ -1,17 +1,13 @@
 import { contactSchema, MAX_BODY_BYTES, type FieldError } from '@/lib/contactSchema'
 import { checkRateLimit } from '@/lib/rateLimit'
 
-// Reading the body at all (request.text()/request.json()) fully buffers it
-// before zod ever runs, so the per-field max() checks in contactSchema give
-// zero protection against an oversized payload on their own. This is the
-// actual cap, enforced against the real byte count below rather than a
-// client-supplied content-length header, which can be absent or wrong.
-// The only messages allowed out of this handler. Anything else is replaced
-// with 'failed'. The schema is supposed to attach one of these codes to every
-// rule, but that is a convention a future edit can forget: add a .regex(), a
-// .url(), or a new required field without a message argument and zod's own
-// English prose ("Invalid", "Required") would otherwise ship straight to a
-// Spanish visitor. A test cannot cover rules that do not exist yet. This can.
+// The only messages allowed out of this handler. Any message not in this set
+// is degraded to 'failed' rather than forwarded. The schema is supposed to
+// attach one of these codes to every rule, but that is a convention a future
+// edit can forget: add a .regex(), a .url(), or a new required field without
+// a message argument and zod's own English prose ("Invalid", "Required")
+// would ship straight to a Spanish page. A test cannot cover rules that do
+// not exist yet. This set can.
 const CODES = new Set<FieldError>(['required', 'email', 'too_long', 'failed'])
 
 function clientIp(request: Request): string {
@@ -54,11 +50,16 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ ok: false, errors: {} }, { status: 400 })
   }
 
-  // Measure actual bytes, not string length: the Spanish copy this feeds
-  // into is full of multibyte UTF-8 characters. This does not rely on a
-  // content-length header, which a client can omit entirely (e.g. chunked
-  // transfer encoding) or simply lie about, so it is the only check that
-  // actually enforces the cap regardless of what the client sends.
+  // This is the ACTUAL body-size cap. Reading the body at all (the
+  // request.text() above, or request.json()) fully buffers it before zod ever
+  // runs, so the per-field max() checks in contactSchema give zero protection
+  // against an oversized payload on their own.
+  //
+  // Measure actual bytes, not string length: the Spanish copy this feeds into
+  // is full of multibyte UTF-8 characters, so one char can be several bytes.
+  // This also does not rely on a content-length header, which a client can
+  // omit entirely (e.g. chunked transfer encoding) or simply lie about, so it
+  // is the only check that enforces the cap regardless of what is sent.
   if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
     return Response.json({ ok: false, error: 'too_large' }, { status: 413 })
   }
