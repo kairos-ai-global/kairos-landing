@@ -75,6 +75,36 @@ The `start` script (`next start -p ${PORT:-3000}`) binds Render's injected
 `$PORT`. `healthCheckPath` is `/es` rather than `/`, because `/` issues a
 redirect and a health check that follows a 307 on every probe is noise.
 
+### Custom domain
+
+`render.yaml` declares `aikairos.co` under `domains`, so the blueprint asks
+Render for it. Render cannot finish on its own: it verifies ownership through
+DNS, and the DNS lives at the registrar (Namecheap).
+
+1. Deploy the blueprint. In the Render dashboard, open the service, then
+   Settings, then Custom Domains. `aikairos.co` is listed as pending.
+2. Render shows the exact DNS record to create for that domain. Use the
+   values it displays rather than any written down elsewhere: an apex domain
+   needs an A or ALIAS record, and Render's target address is theirs to
+   change, so a value copied from an old document is the usual reason this
+   step fails.
+3. Create the record at the registrar, then press Verify in Render. The TLS
+   certificate is issued automatically once verification passes, which is
+   usually minutes but the registrar's TTL can make it longer.
+
+Two things to be careful about:
+
+**`static.aikairos.co` is a separate record** pointing at GitHub Pages for
+the decks site. Adding an apex record for `aikairos.co` does not affect it.
+Do not remove or repoint that CNAME.
+
+**If `www.aikairos.co` is also wanted**, add it to `domains` in the blueprint
+too. Render then serves both and redirects one to the other. Decide which
+host is canonical and make `NEXT_PUBLIC_SITE_URL` match, because that value
+is what `metadataBase` uses to build canonical links, `hreflang` alternates
+and the Open Graph image URL. If they disagree, every shared link and every
+canonical tag points at the host you did not choose.
+
 ## Docs
 
 - Design: `docs/superpowers/specs/2026-08-14-kairos-landing-design.md`
