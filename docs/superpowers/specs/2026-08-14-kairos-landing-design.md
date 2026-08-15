@@ -310,8 +310,10 @@ unset, the handler logs instead of sending, so an unconfigured deploy still
 returns 200 to the user rather than erroring.
 
 UI states: idle, sending, success replacing the form with a confirmation, and
-per-field inline errors. Native `required` and `type="email"` provide a
-no-JavaScript floor; the server is the real validator.
+per-field inline errors. The form requires JavaScript: it sets `noValidate` and
+carries no `action` or `method`, so with scripting disabled it does nothing at
+all. A no-JS fallback is not a requirement for this site. Native `required` and
+`type="email"` are in-browser hints only; the server is the real validator.
 
 ## Deploy
 
@@ -344,6 +346,11 @@ services:
 **Failing to bind `$PORT` is the single most common cause of a first Next.js
 deploy hanging on Render**, so it is in the blueprint from the start. Node is
 pinned to `22` in `.node-version`, matching Next.js 15's supported LTS.
+
+`NODE_ENV` is deliberately absent from `envVars`. Setting it to `production`
+makes `npm ci` omit devDependencies, and `typescript` plus the `@types/*`
+packages live there, so the build fails with `Cannot find module 'typescript'`.
+Next sets `NODE_ENV=production` itself for `next build` and `next start`.
 
 `plan: starter` is the paid tier. The free tier spins down after inactivity and
 makes a cold visitor wait roughly thirty seconds, which is the wrong trade for a
