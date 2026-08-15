@@ -12,7 +12,9 @@
 .inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
 .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);
   font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);}
-.mark{height:20px;width:20px;color:var(--brand);}
+/* The isotipo is not square (256x243), so height drives and width follows.
+   No color here: the asset already carries the Kairos brand blue. */
+.mark{height:20px;width:auto;}
 .right{display:flex;align-items:center;gap:10px;}
 .mini{font-size:14px;font-weight:500;padding:8px 16px;border-radius:980px;
   background:var(--accent);color:var(--accent-ink);

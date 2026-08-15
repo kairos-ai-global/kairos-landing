@@ -48,10 +48,10 @@ below AA.
 
 See `.env.example`.
 
-- `NEXT_PUBLIC_SITE_URL`: absolute origin the site is served from (e.g.
-  `https://aikairos.co`). Used to build `metadataBase`, so canonical and
-  hreflang URLs are absolute rather than relative. Defaults to
-  `https://aikairos.co` when unset.
+- `NEXT_PUBLIC_SITE_URL`: absolute origin the site is served from. Used to
+  build `metadataBase`, so canonical and hreflang URLs are absolute rather
+  than relative. Set to `https://www.aikairos.co`, the canonical host, and
+  defaults to the same when unset.
 - `RESEND_API_KEY`, `CONTACT_TO`: declared ahead of contact form delivery,
   which is not wired yet. `app/api/contact/route.ts` validates, rate limits,
   enforces the body size cap, logs the submission, and returns 200 to the
@@ -74,6 +74,45 @@ variables" above, and the `TODO(resend)` comment in
 The `start` script (`next start -p ${PORT:-3000}`) binds Render's injected
 `$PORT`. `healthCheckPath` is `/es` rather than `/`, because `/` issues a
 redirect and a health check that follows a 307 on every probe is noise.
+
+### Custom domain
+
+`render.yaml` declares both `www.aikairos.co` and `aikairos.co` under
+`domains`, so the blueprint asks Render for them.
+
+**`www` is canonical.** That is the URL given to AWS on the credits
+application, so it is the one a reviewer will type, and
+`NEXT_PUBLIC_SITE_URL` is set to `https://www.aikairos.co` to match. The
+apex is declared too so that someone typing `aikairos.co` still lands
+somewhere rather than nowhere.
+
+Render cannot finish on its own: it verifies ownership through DNS, and the
+DNS lives at the registrar (Namecheap).
+
+1. Deploy the blueprint. In the Render dashboard, open the service, then
+   Settings, then Custom Domains. Both hosts are listed as pending.
+2. Render shows the exact DNS record to create for each. Use the values it
+   displays rather than any written down elsewhere: `www` takes a CNAME and
+   the apex takes an A or ALIAS record, and Render's target address is
+   theirs to change, so a value copied from an old document is the usual
+   reason this step fails.
+3. Create both records at the registrar, then press Verify in Render. The TLS
+   certificate is issued automatically once verification passes, which is
+   usually minutes but the registrar's TTL can make it longer.
+
+Two things to be careful about:
+
+**`static.aikairos.co` is a separate record** pointing at GitHub Pages for
+the decks site. Adding an apex record for `aikairos.co` does not affect it.
+Do not remove or repoint that CNAME.
+
+**Confirm the redirect direction in the dashboard.** Both hosts are
+declared, and Render's Custom Domains screen is where you see which one it
+treats as primary and which it redirects. It must redirect the apex to
+`www`, not the other way round: `NEXT_PUBLIC_SITE_URL` builds canonical
+links, `hreflang` alternates and the Open Graph image URL, so if Render
+redirects to the apex while that variable says `www`, every shared link and
+canonical tag points at the host visitors are being redirected away from.
 
 ## Docs
 

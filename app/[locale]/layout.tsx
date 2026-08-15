@@ -27,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aikairos.co')
+  const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.aikairos.co')
 
   if (!isLocale(locale)) {
     // A 404 should not be indexable.

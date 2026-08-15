@@ -8,7 +8,7 @@ describe('Hero', () => {
   it('renders the full headline as one heading', () => {
     render(<Hero content={es} />)
     const heading = screen.getByRole('heading', { level: 1 })
-    expect(heading).toHaveTextContent('Sistemas de IA que entienden tu operación.')
+    expect(heading).toHaveTextContent('De un problema a una solución funcionando, en un día.')
   })
 
   it('puts the accent word in its own element so only it is coloured', () => {
@@ -36,7 +36,7 @@ describe('Hero', () => {
   it('renders English content when given the English dictionary', () => {
     render(<Hero content={en} />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'AI systems that understand your operation.',
+      'From a problem to working software, in one day.',
     )
   })
 })
