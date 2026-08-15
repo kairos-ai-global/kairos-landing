@@ -57,6 +57,7 @@ export const es = {
       body: 'No toda operación puede mandar sus datos a una API pública. Diseñamos para inferencia privada desde el primer día, en tu nube o en tu propio hardware, con la misma calidad de resultado.',
     },
   ],
+  visuals: { boundaryLabel: 'tu infraestructura', liveLabel: 'en vivo' },
   contact: {
     kicker: 'Hablemos',
     title: 'Cuéntanos qué estás construyendo.',

@@ -19,6 +19,7 @@ export interface SiteContent {
     callouts: Array<{ title: string; body: string }>
   }
   pillars: Array<{ kicker: string; title: string; body: string }>
+  visuals: { boundaryLabel: string; liveLabel: string }
   contact: {
     kicker: string
     title: string

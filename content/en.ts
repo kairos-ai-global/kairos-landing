@@ -57,6 +57,7 @@ export const en = {
       body: 'Not every operation can send its data to a public API. We design for private inference from day one, in your cloud or on your own hardware, with no loss of quality.',
     },
   ],
+  visuals: { boundaryLabel: 'your infrastructure', liveLabel: 'live' },
   contact: {
     kicker: "Let's talk",
     title: 'Tell us what you are building.',
