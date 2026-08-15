@@ -2,19 +2,19 @@ import type { SiteContent } from './types'
 
 export const en = {
   meta: {
-    title: "Kairos Discovery, your operation's discovery in one conversation",
+    title: 'Kairos, from problem to deployed solution in one day',
     description:
-      'Kairos Discovery interviews your team in plain language, maps the real process and returns initiatives ready to approve.',
+      'Kairos automates discovery, assembles the solution and deploys it to your cloud, ours, or your own servers. Same day.',
   },
-  nav: { cta: 'Request access', skipToContent: 'Skip to content' },
+  nav: { cta: 'Get started', skipToContent: 'Skip to content' },
   hero: {
-    eyebrow: 'Kairos Discovery',
-    titleLead: "Your operation's discovery, ",
-    titleAccent: 'in one conversation',
+    eyebrow: 'From conversation to deployment',
+    titleLead: 'From a problem to working software, ',
+    titleAccent: 'in one day',
     titleTail: '.',
-    sub: 'Discovery interviews your team in plain language, maps the real process as they talk, and returns initiatives ready to approve.',
-    ctaPrimary: 'Request access',
-    ctaSecondary: 'See the product',
+    sub: 'Kairos automates discovery, assembles the solution and deploys it to your cloud, ours, or your own servers. Same day.',
+    ctaPrimary: 'Get started',
+    ctaSecondary: 'See how it works',
   },
   partners: {
     kicker: 'In partnership with',
@@ -23,14 +23,14 @@ export const en = {
   statement: {
     // The tail must start with a space and end in a real word: the scroll-fill
     // renders one span per word, so a tail of just "." would render detached.
-    lead: 'Understanding an operation ',
-    accent: 'should not take',
-    tail: ' weeks.',
+    lead: 'From the first conversation to working software: ',
+    accent: 'one day',
+    tail: ' and not one quarter.',
   },
   product: {
-    kicker: 'The product',
-    title: 'Discovery, from the inside',
-    sub: 'Three screens of the product running.',
+    kicker: 'Step one',
+    title: 'Discovery, automated',
+    sub: 'Before building anything you have to understand. This is what happens in the first hours of the day, without a single workshop.',
     steps: [
       {
         step: '01',
@@ -62,49 +62,49 @@ export const en = {
     ],
   },
   how: {
-    kicker: 'How it works',
-    title: 'The anatomy of Discovery',
-    diagramLabel: 'Kairos Discovery core',
+    kicker: 'The whole day',
+    title: 'From conversation to deployment',
+    diagramLabel: 'The Kairos path, from conversation to deployment',
     callouts: [
       {
-        title: 'Conversation',
-        body: 'The team talks the way it already talks. No forms to fill in, no template to learn.',
+        title: 'Automated discovery',
+        body: 'The agent interviews the team and assembles the real process. Hours, not weeks of workshops.',
       },
       {
-        title: 'Reasoning core',
-        body: 'The agent decides what is missing, who to ask, and when it has understood enough.',
+        title: 'The solution designs itself',
+        body: 'What it understood becomes scope and initiatives, ready to approve.',
       },
       {
-        title: 'Living process',
-        body: 'What it understands becomes a diagram and a set of initiatives, shared across the team.',
+        title: 'Built from proven blocks',
+        body: 'Nothing starts from zero. The solution is assembled from pieces already running in production.',
       },
       {
-        title: 'Multi-tenant cloud',
-        body: 'Every organization isolated. Adding an account deploys no new infrastructure.',
+        title: 'Deployed where you choose',
+        body: 'Your cloud, ours, or your own servers. The same day.',
       },
     ],
   },
   pillars: [
     {
-      kicker: 'Real time',
-      title: 'The process draws itself as they talk',
-      body: 'There is no documentation phase at the end. Every answer updates the diagram, and whatever nobody could answer is marked as missing rather than quietly lost.',
+      kicker: 'Speed',
+      title: 'The same day, not next quarter',
+      body: 'What is normally weeks of requirements gathering and months of development is a day here. Not because anyone works faster, but because almost none of it is done by hand.',
       visualLabel: 'live',
     },
     {
-      kicker: 'Architecture',
-      title: 'One cloud, one space per account',
-      body: 'Discovery is multi-tenant: every organization gets its own data, users and initiatives, isolated. Opening a new account deploys no new infrastructure.',
-      visualLabel: 'tenant isolation',
+      kicker: 'Deployment',
+      title: 'Your cloud, ours, or your own servers',
+      body: 'The solution is deployed wherever it has to live: in your cloud provider, hosted by us, or inside your own infrastructure. Your data never moves from where it belongs.',
+      visualLabel: 'your infrastructure',
     },
   ],
   contact: {
-    kicker: 'Request access',
-    title: 'Put Discovery to work in your operation.',
-    sub: 'Tell us what you want to understand and we will get you access.',
+    kicker: "Let's start",
+    title: 'What do you want to solve?',
+    sub: 'Tell us the problem in two sentences. Discovery can start today.',
     labels: { name: 'Name', email: 'Email', company: 'Company', message: 'Message' },
     optional: 'optional',
-    submit: 'Request access',
+    submit: 'Get started',
     sending: 'Sending',
     success: 'Thank you. We will be in touch shortly.',
     errors: {
@@ -115,5 +115,5 @@ export const en = {
       rateLimited: 'Too many attempts. Please wait a minute.',
     },
   },
-  footer: { tagline: 'Software for understanding operations.' },
+  footer: { tagline: 'From problem to solution, in one day.' },
 } satisfies SiteContent

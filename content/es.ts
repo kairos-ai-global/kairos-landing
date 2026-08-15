@@ -2,19 +2,19 @@ import type { SiteContent } from './types'
 
 export const es = {
   meta: {
-    title: 'Kairos Discovery, el discovery de tu operación en una conversación',
+    title: 'Kairos, del problema a la solución desplegada en un día',
     description:
-      'Kairos Discovery entrevista a tu equipo en lenguaje natural, dibuja el proceso real y devuelve iniciativas listas para aprobar.',
+      'Kairos automatiza el descubrimiento, arma la solución y la despliega en tu nube, en la nuestra o en tus servidores. El mismo día.',
   },
-  nav: { cta: 'Solicita acceso', skipToContent: 'Ir al contenido' },
+  nav: { cta: 'Empezar', skipToContent: 'Ir al contenido' },
   hero: {
-    eyebrow: 'Kairos Discovery',
-    titleLead: 'El discovery de tu operación, ',
-    titleAccent: 'en una conversación',
+    eyebrow: 'De la conversación al despliegue',
+    titleLead: 'De un problema a una solución funcionando, ',
+    titleAccent: 'en un día',
     titleTail: '.',
-    sub: 'Discovery entrevista a tu equipo en lenguaje natural, dibuja el proceso real mientras hablan y devuelve iniciativas listas para aprobar.',
-    ctaPrimary: 'Solicita acceso',
-    ctaSecondary: 'Ver el producto',
+    sub: 'Kairos automatiza el descubrimiento, arma la solución y la despliega en tu nube, en la nuestra o en tus servidores. El mismo día.',
+    ctaPrimary: 'Empezar',
+    ctaSecondary: 'Ver cómo funciona',
   },
   partners: {
     kicker: 'En alianza con',
@@ -23,14 +23,14 @@ export const es = {
   statement: {
     // The tail must start with a space and end in a real word: the scroll-fill
     // renders one span per word, so a tail of just "." would render detached.
-    lead: 'Entender una operación ',
-    accent: 'no debería tomar',
-    tail: ' semanas.',
+    lead: 'De la primera conversación al software funcionando: ',
+    accent: 'un día',
+    tail: ' y no un trimestre.',
   },
   product: {
-    kicker: 'El producto',
-    title: 'Discovery, por dentro',
-    sub: 'Tres pantallas del producto funcionando.',
+    kicker: 'Paso uno',
+    title: 'El descubrimiento, automatizado',
+    sub: 'Antes de construir hay que entender. Esto es lo que pasa en las primeras horas del día, sin un solo taller.',
     steps: [
       {
         step: '01',
@@ -62,49 +62,49 @@ export const es = {
     ],
   },
   how: {
-    kicker: 'Cómo funciona',
-    title: 'La anatomía de Discovery',
-    diagramLabel: 'Núcleo de Kairos Discovery',
+    kicker: 'El día completo',
+    title: 'De la conversación al despliegue',
+    diagramLabel: 'El recorrido de Kairos, de la conversación al despliegue',
     callouts: [
       {
-        title: 'Conversación',
-        body: 'El equipo habla como habla. No hay formularios que llenar ni plantillas que aprender.',
+        title: 'Descubrimiento automatizado',
+        body: 'El agente entrevista al equipo y arma el proceso real. Horas, no semanas de talleres.',
       },
       {
-        title: 'Núcleo de razonamiento',
-        body: 'El agente decide qué falta, a quién preguntarle y cuándo ya entendió lo suficiente.',
+        title: 'La solución se diseña sola',
+        body: 'De lo entendido salen el alcance y las iniciativas, listos para aprobar.',
       },
       {
-        title: 'Proceso vivo',
-        body: 'Lo entendido se vuelve diagrama e iniciativas, compartidas por todo el equipo.',
+        title: 'Construcción sobre bloques',
+        body: 'Nada empieza de cero. La solución se arma con piezas que ya corren en producción.',
       },
       {
-        title: 'Multi-tenant en la nube',
-        body: 'Cada organización aislada. Sumar una cuenta no despliega infraestructura nueva.',
+        title: 'Despliegue donde tú decidas',
+        body: 'En tu nube, en la nuestra o en tus servidores. El mismo día.',
       },
     ],
   },
   pillars: [
     {
-      kicker: 'Tiempo real',
-      title: 'El proceso se dibuja mientras hablan',
-      body: 'No hay una fase de documentación al final. Cada respuesta actualiza el diagrama, y lo que nadie supo responder queda marcado como falta en lugar de perderse.',
+      kicker: 'Velocidad',
+      title: 'El mismo día, no el próximo trimestre',
+      body: 'Lo que normalmente son semanas de levantamiento y meses de desarrollo aquí es un día. No porque se trabaje más rápido, sino porque casi nada se hace a mano.',
       visualLabel: 'en vivo',
     },
     {
-      kicker: 'Arquitectura',
-      title: 'Una nube, un espacio por cliente',
-      body: 'Discovery es multi-tenant: cada organización tiene sus datos, sus usuarios y sus iniciativas aislados. Abrir una cuenta nueva no despliega infraestructura nueva.',
-      visualLabel: 'aislamiento por cliente',
+      kicker: 'Despliegue',
+      title: 'Tu nube, la nuestra, o tus servidores',
+      body: 'La solución se despliega donde tenga que vivir: en tu proveedor de nube, alojada por nosotros o dentro de tu propia infraestructura. Tus datos no se mueven de donde deben estar.',
+      visualLabel: 'tu infraestructura',
     },
   ],
   contact: {
-    kicker: 'Solicita acceso',
-    title: 'Pon a Discovery en tu operación.',
-    sub: 'Cuéntanos qué quieres entender y te damos acceso.',
+    kicker: 'Empecemos',
+    title: '¿Qué quieres resolver?',
+    sub: 'Cuéntanos el problema en dos frases. El descubrimiento puede arrancar hoy mismo.',
     labels: { name: 'Nombre', email: 'Correo', company: 'Empresa', message: 'Mensaje' },
     optional: 'opcional',
-    submit: 'Solicitar acceso',
+    submit: 'Empezar',
     sending: 'Enviando',
     success: 'Gracias. Te escribimos pronto.',
     errors: {
@@ -115,5 +115,5 @@ export const es = {
       rateLimited: 'Demasiados intentos. Espera un minuto.',
     },
   },
-  footer: { tagline: 'Software para entender operaciones.' },
+  footer: { tagline: 'Del problema a la solución, en un día.' },
 } satisfies SiteContent
