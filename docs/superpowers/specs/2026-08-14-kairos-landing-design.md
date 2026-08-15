@@ -393,12 +393,13 @@ reduced-motion block, the no-em-dash copy rule, carries over unchanged.
 
 These do not block implementation. They block deploy.
 
-1. **Partner name clearance.** Confirm which partners may be named publicly.
-   Terasys is the presumed first entry, drawn from the Kairos workspace docs and
-   not from any clearance. Until confirmed, the band ships with whatever names
-   are approved, or is dropped.
+1. **Partner name clearance. RESOLVED 2026-08-15.** Terasys is cleared for
+   public use: the repo owner confirmed it directly with their CEO. Their
+   logo now appears in the partners band under "En alianza con".
 2. **Copy review.** The draft copy above is a starting point, not final.
 3. **Resend wiring.** Account, verified sending domain, and destination address.
 4. **Render plan.** Starter versus free, per the trade above.
-5. **Domain.** Whether this serves `aikairos.co` apex, a `www` subdomain, or
-   sits behind an existing DNS setup.
+5. **Domain. RESOLVED 2026-08-15.** `www.aikairos.co` is canonical, because
+   that is the URL submitted on the AWS credits application. Both `www` and
+   the apex are declared in `render.yaml`; `NEXT_PUBLIC_SITE_URL` and the
+   code fallback both point at `www`.

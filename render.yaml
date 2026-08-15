@@ -14,6 +14,7 @@ services:
     # before the certificate can be issued: see "Custom domain" in README.md.
     # NEXT_PUBLIC_SITE_URL below must match whichever host is canonical.
     domains:
+      - www.aikairos.co
       - aikairos.co
     envVars:
       # No NODE_ENV here. Setting it to production makes `npm ci` omit
@@ -21,7 +22,7 @@ services:
       # dies with "Cannot find module 'typescript'". Next sets
       # NODE_ENV=production itself for `next build` and `next start`.
       - key: NEXT_PUBLIC_SITE_URL
-        value: https://aikairos.co
+        value: https://www.aikairos.co
       - key: RESEND_API_KEY
         sync: false
       - key: CONTACT_TO
