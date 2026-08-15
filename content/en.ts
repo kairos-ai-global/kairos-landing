@@ -16,7 +16,10 @@ export const en = {
     ctaPrimary: "Let's talk",
     ctaSecondary: 'How it works',
   },
-  partners: { kicker: 'Built with', names: ['Terasys'] },
+  partners: {
+    kicker: 'In partnership with',
+    items: [{ name: 'Terasys', logo: '/terasys.png' }],
+  },
   statement: {
     lead: 'AI is only useful when it ',
     accent: 'understands the context',

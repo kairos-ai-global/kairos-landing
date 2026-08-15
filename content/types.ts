@@ -10,7 +10,13 @@ export interface SiteContent {
     ctaPrimary: string
     ctaSecondary: string
   }
-  partners: { kicker: string; names: string[] }
+  /**
+   * `items` stays in content, rather than moving to a data module, so that
+   * emptying it remains a one-line edit. Whether a partner may be named
+   * publicly is a commercial question, and dropping the band must never
+   * require a code change.
+   */
+  partners: { kicker: string; items: Array<{ name: string; logo: string }> }
   statement: { lead: string; accent: string; tail: string }
   how: {
     kicker: string

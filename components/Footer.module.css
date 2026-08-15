@@ -3,6 +3,7 @@
   font-size:13px;color:var(--ink-3);}
 .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);
   font-weight:800;font-size:16px;color:var(--ink);letter-spacing:-.02em;}
-.mark{height:17px;width:17px;color:var(--brand);}
+/* Height drives, width follows: the isotipo is 256x243, not square. */
+.mark{height:17px;width:auto;}
 .tagline{color:var(--ink-3);}
 .site{color:var(--accent);font-weight:500;}
