@@ -3,6 +3,8 @@ import { getContent } from '@/content'
 import { isLocale } from '@/lib/locales'
 import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
+import { Hero } from '@/components/sections/Hero'
+import { Partners } from '@/components/sections/Partners'
 
 export default async function LandingPage({
   params,
@@ -16,7 +18,10 @@ export default async function LandingPage({
   return (
     <>
       <Nav content={content} locale={locale} />
-      <main id="main" />
+      <main id="main">
+        <Hero content={content} />
+        <Partners content={content} />
+      </main>
       <Footer content={content} locale={locale} />
     </>
   )
