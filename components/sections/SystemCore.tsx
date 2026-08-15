@@ -50,17 +50,6 @@ export function SystemCore({ progress, label }: { progress: number; label: strin
       {/* the core */}
       <circle cx="160" cy="160" r="52" fill="var(--ink)" />
       <circle cx="160" cy="160" r="9" fill="var(--brand)" />
-      <text
-        x="160"
-        y="205"
-        textAnchor="middle"
-        fontFamily="var(--font-mono)"
-        fontSize="11"
-        letterSpacing="1.6"
-        fill="var(--ink-3)"
-      >
-        KAIROS
-      </text>
     </svg>
   )
 }
