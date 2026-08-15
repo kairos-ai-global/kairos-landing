@@ -29,6 +29,12 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
+function reducedMotionBlock(): string {
+  const match = css.match(/@media\s*\(prefers-reduced-motion\s*:\s*reduce\)\s*\{([\s\S]*?)\n\}/)
+  if (!match) throw new Error('prefers-reduced-motion block not found in globals.css')
+  return match[1]
+}
+
 describe('design tokens', () => {
   it('defines the Kairos brand blue', () => {
     expect(tokenValue('brand').toLowerCase()).toBe('#469dd8')
@@ -52,5 +58,12 @@ describe('design tokens', () => {
 
   it('ships the reduced-motion kill switch', () => {
     expect(css).toMatch(/prefers-reduced-motion\s*:\s*reduce/)
+  })
+
+  it('reduced-motion kill switch neutralises transitions, not only animations', () => {
+    // animation-duration alone does not stop CSS transitions (.cta:hover,
+    // .card:hover, .link:hover .chev all animate via `transition`, not
+    // `animation`), so the kill switch must also override transition-duration.
+    expect(reducedMotionBlock()).toMatch(/transition-duration\s*:\s*\.01ms\s*!important/)
   })
 })

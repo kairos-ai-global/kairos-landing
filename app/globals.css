@@ -82,6 +82,11 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;letter-spacing:-.03e
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
 
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;scroll-behavior:auto!important;}
-  .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal{opacity:1!important;transform:none!important;}
 }
