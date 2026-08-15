@@ -1,4 +1,4 @@
-import { contactSchema, type FieldError } from '@/lib/contactSchema'
+import { contactSchema, MAX_BODY_BYTES, type FieldError } from '@/lib/contactSchema'
 import { checkRateLimit } from '@/lib/rateLimit'
 
 // Reading the body at all (request.text()/request.json()) fully buffers it
@@ -6,7 +6,13 @@ import { checkRateLimit } from '@/lib/rateLimit'
 // zero protection against an oversized payload on their own. This is the
 // actual cap, enforced against the real byte count below rather than a
 // client-supplied content-length header, which can be absent or wrong.
-const MAX_BODY_BYTES = 64 * 1024
+// The only messages allowed out of this handler. Anything else is replaced
+// with 'failed'. The schema is supposed to attach one of these codes to every
+// rule, but that is a convention a future edit can forget: add a .regex(), a
+// .url(), or a new required field without a message argument and zod's own
+// English prose ("Invalid", "Required") would otherwise ship straight to a
+// Spanish visitor. A test cannot cover rules that do not exist yet. This can.
+const CODES = new Set<FieldError>(['required', 'email', 'too_long', 'failed'])
 
 function clientIp(request: Request): string {
   const forwarded = request.headers.get('x-forwarded-for')
@@ -17,6 +23,16 @@ function clientIp(request: Request): string {
     // cannot control the LAST entry. Trust only that last hop. The
     // leftmost entry is the intuitive-looking choice and is entirely
     // attacker-supplied — do not "fix" this back to [0].
+    //
+    // This is correct for EXACTLY ONE proxy layer in front of the app, which
+    // is what Render gives us: it appends the peer address it actually saw.
+    // Put a CDN or any second proxy in front and the last hop becomes that
+    // edge's own IP, identical for every visitor, so the entire internet
+    // collapses into a handful of rate-limit buckets and real users start
+    // getting 429s from each other's traffic. It fails silently: nothing
+    // errors, the limiter just quietly targets the wrong thing. If another
+    // hop is ever added, this must become "Nth from the right" for a known,
+    // configured N.
     const hops = forwarded
       .split(',')
       .map((hop) => hop.trim())
@@ -61,8 +77,11 @@ export async function POST(request: Request): Promise<Response> {
     for (const issue of parsed.error.issues) {
       const field = String(issue.path[0] ?? '')
       // The schema's messages are error codes, not prose. The client
-      // localises them via content.contact.errors.
-      if (field && !errors[field]) errors[field] = issue.message as FieldError
+      // localises them via content.contact.errors. Anything not on the
+      // whitelist is degraded to 'failed' rather than passed through, so an
+      // untranslatable message is structurally unable to escape.
+      const code = issue.message as FieldError
+      if (field && !errors[field]) errors[field] = CODES.has(code) ? code : 'failed'
     }
     return Response.json({ ok: false, errors }, { status: 400 })
   }

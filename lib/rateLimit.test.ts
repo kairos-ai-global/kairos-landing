@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   checkRateLimit,
   resetRateLimit,
@@ -46,16 +46,76 @@ describe('checkRateLimit', () => {
     expect(bucketCount()).toBe(1)
   })
 
-  it('fails open on a brand new key once the tracked-key cap is hit', () => {
+  it('evicts the oldest bucket and RECORDS the new key once the cap is hit', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
     for (let i = 0; i < MAX_TRACKED_KEYS; i++) {
       expect(checkRateLimit(`key-${i}`, 1000)).toBe(true)
     }
     expect(bucketCount()).toBe(MAX_TRACKED_KEYS)
 
-    // The map is full and this key has never been seen. Rather than block
-    // it (fail closed) or evict an existing tracked key, the limiter lets
-    // it through and does not grow the map further.
+    // The map is full and this key has never been seen. It is admitted, the
+    // oldest resident is evicted to make room, and the map does not grow.
     expect(checkRateLimit('overflow-key', 1000)).toBe(true)
     expect(bucketCount()).toBe(MAX_TRACKED_KEYS)
+
+    // The point of the change: the new key is TRACKED, not waved through
+    // unrecorded, so it is still subject to the limit.
+    for (let i = 1; i < MAX_PER_WINDOW; i++) {
+      expect(checkRateLimit('overflow-key', 1000)).toBe(true)
+    }
+    expect(checkRateLimit('overflow-key', 1000)).toBe(false)
+
+    warn.mockRestore()
+  })
+
+  it('evicts the OLDEST key, not an arbitrary one', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    // key-0 is inserted first, so it is the oldest resident.
+    for (let i = 0; i < MAX_TRACKED_KEYS; i++) checkRateLimit(`key-${i}`, 1000)
+    // Exhaust the newest key's allowance so a surviving bucket is provable.
+    for (let i = 1; i < MAX_PER_WINDOW; i++) {
+      checkRateLimit(`key-${MAX_TRACKED_KEYS - 1}`, 1000)
+    }
+
+    checkRateLimit('overflow-key', 1000)
+
+    // key-0 was evicted: it gets a brand new window rather than resuming a
+    // spent one, so all MAX_PER_WINDOW attempts are available again.
+    for (let i = 0; i < MAX_PER_WINDOW; i++) {
+      expect(checkRateLimit('key-0', 1000)).toBe(true)
+    }
+    // The newest key was NOT evicted: its exhausted bucket survived.
+    expect(checkRateLimit(`key-${MAX_TRACKED_KEYS - 1}`, 1000)).toBe(false)
+
+    warn.mockRestore()
+  })
+
+  it('warns exactly once when the cap is first reached', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    for (let i = 0; i < MAX_TRACKED_KEYS; i++) checkRateLimit(`key-${i}`, 1000)
+    expect(warn).not.toHaveBeenCalled()
+
+    checkRateLimit('overflow-a', 1000)
+    checkRateLimit('overflow-b', 1000)
+    checkRateLimit('overflow-c', 1000)
+
+    expect(warn).toHaveBeenCalledTimes(1)
+    warn.mockRestore()
+  })
+
+  it('recovers to normal capacity once the flood stops and windows expire', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    for (let i = 0; i < MAX_TRACKED_KEYS; i++) checkRateLimit(`key-${i}`, 1000)
+    expect(bucketCount()).toBe(MAX_TRACKED_KEYS)
+
+    // One call past the window sweeps every stale bucket before recording.
+    expect(checkRateLimit('after-flood', 1000 + WINDOW_MS + 1)).toBe(true)
+    expect(bucketCount()).toBe(1)
+
+    warn.mockRestore()
   })
 })

@@ -1,6 +1,17 @@
 import { z } from 'zod'
 
-export type FieldError = 'required' | 'email' | 'too_long'
+// Hard cap on the raw request body, enforced in app/api/contact/route.ts
+// against the real UTF-8 byte count. It lives here rather than in the route
+// because a Next.js route module may only export its handlers: adding any
+// other export there is a build-time type error, so this is the shared home
+// that keeps the route and its test from each hardcoding the number.
+export const MAX_BODY_BYTES = 64 * 1024
+
+// 'failed' is not produced by the schema. It is the route's fallback for any
+// issue whose message is not one of the codes below, so an unrecognised or
+// prose message can never reach the client. See CODES in
+// app/api/contact/route.ts.
+export type FieldError = 'required' | 'email' | 'too_long' | 'failed'
 
 // Every required-ish field gets an explicit required_error/invalid_type_error
 // so a missing key or a wrong JSON type (e.g. a number instead of a string)

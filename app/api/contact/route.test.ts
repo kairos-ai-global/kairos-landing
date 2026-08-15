@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { POST } from '@/app/api/contact/route'
 import { resetRateLimit, MAX_PER_WINDOW } from '@/lib/rateLimit'
+import { contactSchema, MAX_BODY_BYTES } from '@/lib/contactSchema'
 
 function request(body: unknown, ip = '1.2.3.4'): Request {
   return new Request('http://localhost/api/contact', {
@@ -18,9 +19,6 @@ function rawRequest(body: string, headers: Record<string, string> = {}): Request
     body,
   })
 }
-
-/** Must stay in sync with MAX_BODY_BYTES in app/api/contact/route.ts. */
-const MAX_BODY_BYTES = 64 * 1024
 
 const valid = {
   name: 'Ada Lovelace',
@@ -150,6 +148,32 @@ describe('POST /api/contact error codes, never prose', () => {
     const body = await res.json()
     // Not zod's "Expected string, received number".
     expect(body.errors.name).toBe('required')
+  })
+
+  it('degrades an unknown message to failed instead of passing prose through', async () => {
+    // Simulate a future schema edit that adds a rule without a code, e.g.
+    // .regex(...) or .url(). zod would attach its own English prose. The
+    // whitelist in the route must replace it, not forward it. This is the
+    // case no fuzz test over the CURRENT schema can reach.
+    vi.spyOn(contactSchema, 'safeParse').mockReturnValue({
+      success: false,
+      error: {
+        issues: [
+          { path: ['name'], message: 'Invalid' },
+          { path: ['email'], message: 'String must contain at most 200 character(s)' },
+          { path: ['message'], message: 'required' },
+        ],
+      },
+    } as unknown as ReturnType<typeof contactSchema.safeParse>)
+
+    const res = await POST(request(valid))
+
+    expect(res.status).toBe(400)
+    const body = await res.json()
+    expect(body.errors.name).toBe('failed')
+    expect(body.errors.email).toBe('failed')
+    // A legitimate code still passes through untouched.
+    expect(body.errors.message).toBe('required')
   })
 
   it('never emits a message containing a space, so no code is prose', async () => {
