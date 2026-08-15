@@ -17,6 +17,11 @@ class MockIntersectionObserver {
 
 export const observers: MockIntersectionObserver[] = []
 
+/** Clear observers accumulated by previous tests in this file. */
+export function resetObservers() {
+  observers.length = 0
+}
+
 /** Fire an intersection for every element observed by every observer. */
 export function triggerIntersection(isIntersecting: boolean) {
   for (const o of observers) {
