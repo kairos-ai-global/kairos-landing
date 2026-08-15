@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Reveal } from '@/components/motion/Reveal'
 import { triggerIntersection } from '@/test/observer'
@@ -16,7 +16,9 @@ describe('Reveal', () => {
     expect(el).toHaveClass('reveal')
     expect(el).not.toHaveClass('in')
 
-    triggerIntersection(true)
+    act(() => {
+      triggerIntersection(true)
+    })
     expect(el).toHaveClass('in')
   })
 

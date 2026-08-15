@@ -1,7 +1,6 @@
 'use client'
 
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
 
 type RevealProps = {
   children: ReactNode
@@ -26,7 +25,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            flushSync(() => setShown(true))
+            setShown(true)
             observer.unobserve(entry.target)
           }
         }
