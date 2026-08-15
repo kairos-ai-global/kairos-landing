@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { Geist, Geist_Mono } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { getContent } from '@/content'
 import { LOCALES, isLocale } from '@/lib/locales'
+import '../globals.css'
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }))
@@ -14,10 +19,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  if (!isLocale(locale)) return {}
+  const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aikairos.co')
+
+  if (!isLocale(locale)) {
+    // A 404 should not be indexable.
+    return { metadataBase, robots: { index: false, follow: false } }
+  }
   const content = getContent(locale)
 
   return {
+    metadataBase,
     title: content.meta.title,
     description: content.meta.description,
     // This is a public marketing site. Never carry the design system's
@@ -46,17 +57,8 @@ export default async function LocaleLayout({
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   return (
-    <>
-      {/* The root layout renders <html lang="es"> and cannot see the locale
-          param, so English pages would otherwise be mislabelled to screen
-          readers and translation tools. This corrects the attribute for /en.
-          The content is a locale string from a closed union, not user input. */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(locale)}`,
-        }}
-      />
-      {children}
-    </>
+    <html lang={locale} className={`${geist.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
+    </html>
   )
 }
