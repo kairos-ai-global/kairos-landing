@@ -47,13 +47,13 @@ have and make drift invisible.
 ## File layout
 
 ```
+middleware.ts               root-path locale negotiation, redirect
 app/
-  layout.tsx                root shell, fonts, base metadata
-  page.tsx                  locale negotiation, redirect
   globals.css               Kairos tokens and primitives
   [locale]/
-    layout.tsx              validates param, generateStaticParams
+    layout.tsx              ROOT layout: renders <html lang={locale}>, fonts, metadata
     page.tsx                composes sections, no logic
+    not-found.tsx           in-locale 404, styled, correctly langed
   api/contact/route.ts      POST handler
 components/
   Nav.tsx
@@ -134,9 +134,35 @@ without embedding markup in a content string.
 
 - Locales: `es` (default) and `en`. Routes `/es` and `/en`, both prerendered via
   `generateStaticParams`.
-- `app/page.tsx` at the root reads `Accept-Language` and redirects. Colombian
-  visitors land on Spanish, everyone else on English, both one click apart.
-- An unknown `[locale]` segment calls `notFound()`.
+- `middleware.ts` handles the root path: it reads `Accept-Language` and
+  redirects. Colombian visitors land on Spanish, everyone else on English, both
+  one click apart. Its matcher is the exact path `/`, so it never intercepts
+  `/api/*`, `/_next/*`, or static files.
+- `app/[locale]/layout.tsx` is the **root layout** and renders
+  `<html lang={locale}>` itself.
+- An unknown `[locale]` segment is rejected at the routing layer by
+  `dynamicParams = false`, not by `notFound()` inside the layout.
+
+**Revised 2026-08-14, superseding an earlier version of this section.** The
+first draft put negotiation in `app/page.tsx`, which forces a root layout that
+hardcodes `lang`. That shipped `/en` with `lang="es"` in the server-rendered
+HTML, corrected only once JavaScript ran. Crawlers on a non-JS pass, screen
+readers, and browser translate prompts all read the raw attribute, and it
+contradicted the `hreflang` alternates emitted on the same page: a page cannot
+credibly claim to be the English alternate while declaring itself Spanish.
+
+`dynamicParams = false` rather than a `notFound()` guard is the second half of
+the same lesson. When `notFound()` throws from the component that owns `<html>`,
+React never reaches the real shell and Next substitutes a bare one, so the 404
+loses its `lang`, its stylesheet, and its fonts. Rejecting at the routing layer
+means an unknown locale never enters the layout. The `isLocale` guard stays as
+defence in depth.
+
+The residual: a genuinely unmatched top-level path still gets Next's bare shell,
+because the only root layout requires a locale param. That is documented Next
+behaviour for a `[locale]`-rooted app. The fix would be the experimental
+`global-not-found.tsx`, which is not worth an experimental flag for a path no
+real visitor reaches.
 - `LocaleToggle` swaps the first path segment in place, preserving scroll
   position rather than bouncing to the top.
 - `<html lang>` is set per locale. Each page emits `hreflang` alternates for
@@ -350,6 +376,8 @@ Deliberate, each with cause.
 | `#2D5BFF` placeholder dropped | The design system marks it for replacement with the real brand color |
 | Fonts via `next/font/google`, not `<link>` | Self-hosting removes a render-blocking third-party request |
 | `robots` set to `index,follow` | The design system's `noindex` exists because decks and landings are private client artifacts. This is a public marketing site, and the tag must not be copied across by reflex |
+| Reduced-motion block also neutralises `transition-duration` | The design system's kill-switch sets `animation: none`, which does nothing to a CSS transition. Hover transforms on `.cta`, `.card` and `.link .chev` still played for users who asked for reduced motion. **This is an upstream defect in `design-system.md` and should be fixed there too.** |
+| `metadataBase` from `NEXT_PUBLIC_SITE_URL` | Without it, `hreflang` alternates emit relative URLs, undercutting the SEO benefit that justifies having them |
 
 Everything else, tokens, easing curves, component classes, status marks, the
 reduced-motion block, the no-em-dash copy rule, carries over unchanged.

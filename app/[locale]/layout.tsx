@@ -13,6 +13,14 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }))
 }
 
+// generateStaticParams above returns only 'es' and 'en'. With this set,
+// any other segment (e.g. /fr) is rejected by routing before this layout
+// ever renders, so the broken "notFound() from inside the component that
+// owns <html>/<body>" path never happens. The isLocale guard and notFound()
+// call below stay as defence in depth; dynamicParams=false makes them
+// unreachable in practice.
+export const dynamicParams = false
+
 export async function generateMetadata({
   params,
 }: {
