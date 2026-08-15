@@ -8,6 +8,12 @@ import styles from './Contact.module.css'
 type Status = 'idle' | 'sending' | 'sent'
 type FieldName = 'name' | 'email' | 'company' | 'message'
 
+const FIELD_NAMES: readonly FieldName[] = ['name', 'email', 'company', 'message']
+
+function isFieldName(value: string): value is FieldName {
+  return (FIELD_NAMES as readonly string[]).includes(value)
+}
+
 export function Contact({ content }: { content: SiteContent }) {
   const { contact } = content
   const [status, setStatus] = useState<Status>('idle')
@@ -17,6 +23,7 @@ export function Contact({ content }: { content: SiteContent }) {
   function messageFor(code: string): string {
     if (code === 'required') return contact.errors.required
     if (code === 'email') return contact.errors.email
+    if (code === 'too_long') return contact.errors.tooLong
     return contact.errors.failed
   }
 
@@ -45,8 +52,12 @@ export function Contact({ content }: { content: SiteContent }) {
       if (!res.ok || !body.ok) {
         const received = (body.errors ?? {}) as Record<string, string>
         const mapped: Partial<Record<FieldName, string>> = {}
+        // Only known fields have a span to render an error into (e.g. the
+        // honeypot's "website" never does). An error for anything else must
+        // not be silently swallowed by the mapped.length check below, so it
+        // is routed to the generic form-level error instead of being lost.
         for (const [field, code] of Object.entries(received)) {
-          mapped[field as FieldName] = messageFor(code)
+          if (isFieldName(field)) mapped[field] = messageFor(code)
         }
         setErrors(mapped)
         if (Object.keys(mapped).length === 0) setFormError(contact.errors.failed)
@@ -70,11 +81,18 @@ export function Contact({ content }: { content: SiteContent }) {
           <p>{contact.sub}</p>
         </Reveal>
 
-        {status === 'sent' ? (
-          <p className={styles.success} role="status">
-            {contact.success}
-          </p>
-        ) : (
+        {/* Always mounted, even while idle, so a screen reader has already
+            registered this live region before its text ever changes. Only
+            mounting it at the moment of success (as the old ternary here
+            did) means the content and the region appear together, which
+            many screen readers do not reliably announce. The class alone
+            toggles between visually hidden and the visible success layout;
+            the node itself never unmounts. */}
+        <p className={status === 'sent' ? styles.success : styles.visuallyHidden} role="status">
+          {status === 'sent' ? contact.success : ''}
+        </p>
+
+        {status !== 'sent' && (
           <form className={styles.form} onSubmit={onSubmit} noValidate>
             <div className={styles.row}>
               <div className={styles.field}>
@@ -90,7 +108,7 @@ export function Contact({ content }: { content: SiteContent }) {
                   aria-describedby={errors.name ? 'name-error' : undefined}
                 />
                 {errors.name && (
-                  <span className={styles.error} id="name-error">
+                  <span className={styles.error} id="name-error" role="alert">
                     {errors.name}
                   </span>
                 )}
@@ -110,7 +128,7 @@ export function Contact({ content }: { content: SiteContent }) {
                   aria-describedby={errors.email ? 'email-error' : undefined}
                 />
                 {errors.email && (
-                  <span className={styles.error} id="email-error">
+                  <span className={styles.error} id="email-error" role="alert">
                     {errors.email}
                   </span>
                 )}
@@ -137,7 +155,7 @@ export function Contact({ content }: { content: SiteContent }) {
                 aria-describedby={errors.message ? 'message-error' : undefined}
               />
               {errors.message && (
-                <span className={styles.error} id="message-error">
+                <span className={styles.error} id="message-error" role="alert">
                   {errors.message}
                 </span>
               )}

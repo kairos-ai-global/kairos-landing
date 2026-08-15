@@ -23,4 +23,12 @@
 /* honeypot: off-screen, never focusable, never announced */
 .honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 
+/* visually hidden but still reachable by assistive tech (no aria-hidden,
+   unlike .honeypot above): used for the status live region while idle so
+   the role="status" node is already in the DOM before it gets content. */
+.visuallyHidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
 @media(max-width:640px){.row{grid-template-columns:1fr;}}

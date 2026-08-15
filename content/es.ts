@@ -71,6 +71,7 @@ export const es = {
     errors: {
       required: 'Este campo es obligatorio.',
       email: 'Escribe un correo válido.',
+      tooLong: 'Este campo es demasiado largo.',
       failed: 'No se pudo enviar. Intenta de nuevo.',
       rateLimited: 'Demasiados intentos. Espera un minuto.',
     },

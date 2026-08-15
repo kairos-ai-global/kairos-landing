@@ -71,6 +71,7 @@ export const en = {
     errors: {
       required: 'This field is required.',
       email: 'Enter a valid email address.',
+      tooLong: 'This field is too long.',
       failed: 'Could not send. Please try again.',
       rateLimited: 'Too many attempts. Please wait a minute.',
     },

@@ -28,7 +28,7 @@ export interface SiteContent {
     submit: string
     sending: string
     success: string
-    errors: { required: string; email: string; failed: string; rateLimited: string }
+    errors: { required: string; email: string; tooLong: string; failed: string; rateLimited: string }
   }
   footer: { tagline: string }
 }
