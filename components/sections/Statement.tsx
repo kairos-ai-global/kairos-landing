@@ -3,7 +3,7 @@
 import { useMemo, useRef } from 'react'
 import type { SiteContent } from '@/content/types'
 import { useScrollProgress } from '@/components/motion/useScrollProgress'
-import { prefersReducedMotion } from '@/components/motion/scrollStore'
+import { useReducedMotion } from '@/components/motion/useReducedMotion'
 import styles from './Statement.module.css'
 
 export function litCount(progress: number, total: number): number {
@@ -30,7 +30,7 @@ export function Statement({ content }: { content: SiteContent }) {
   const words = useMemo(() => toWords(lead, accent, tail), [lead, accent, tail])
   const sentence = `${lead}${accent}${tail}`.replace(/\s+/g, ' ').trim()
 
-  const reduced = prefersReducedMotion()
+  const reduced = useReducedMotion()
   const lit = reduced ? words.length : litCount(progress, words.length)
 
   return (
