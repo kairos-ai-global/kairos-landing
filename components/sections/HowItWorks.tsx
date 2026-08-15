@@ -16,6 +16,12 @@ export function calloutVisible(progress: number, index: number): boolean {
 const POSITION = [styles.c0, styles.c1, styles.c2, styles.c3]
 
 export function HowItWorks({ content }: { content: SiteContent }) {
+  if (process.env.NODE_ENV !== 'production' && content.how.callouts.length !== POSITION.length) {
+    throw new Error(
+      `HowItWorks supports exactly ${POSITION.length} callouts, received ${content.how.callouts.length}. Add a position class to POSITION before adding another callout.`,
+    )
+  }
+
   const ref = useRef<HTMLElement | null>(null)
   const progress = useScrollProgress(ref)
   const reduced = useReducedMotion()
@@ -30,7 +36,7 @@ export function HowItWorks({ content }: { content: SiteContent }) {
 
         <div className={styles.cluster}>
           <div className={styles.core}>
-            <SystemCore progress={reduced ? 1 : progress} />
+            <SystemCore progress={reduced ? 1 : progress} label={content.how.diagramLabel} />
           </div>
 
           {content.how.callouts.map((callout, i) => (

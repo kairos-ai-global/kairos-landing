@@ -25,6 +25,7 @@ export const es = {
   how: {
     kicker: 'Cómo funciona',
     title: 'La anatomía de un sistema Kairos',
+    diagramLabel: 'Núcleo del sistema Kairos',
     callouts: [
       {
         title: 'Ingesta en tiempo real',

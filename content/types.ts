@@ -15,6 +15,7 @@ export interface SiteContent {
   how: {
     kicker: string
     title: string
+    diagramLabel: string
     callouts: Array<{ title: string; body: string }>
   }
   pillars: Array<{ kicker: string; title: string; body: string }>

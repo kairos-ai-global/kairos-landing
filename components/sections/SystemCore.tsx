@@ -1,4 +1,4 @@
-export function SystemCore({ progress }: { progress: number }) {
+export function SystemCore({ progress, label }: { progress: number; label: string }) {
   const scale = 0.9 + progress * 0.16
 
   return (
@@ -7,7 +7,7 @@ export function SystemCore({ progress }: { progress: number }) {
       width="320"
       height="320"
       role="img"
-      aria-label="Kairos system core"
+      aria-label={label}
       style={{ transform: `scale(${scale})`, transition: 'transform .1s linear' }}
     >
       <circle cx="160" cy="160" r="126" fill="none" stroke="var(--hair)" strokeWidth="1" />
