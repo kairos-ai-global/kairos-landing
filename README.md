@@ -75,6 +75,28 @@ The `start` script (`next start -p ${PORT:-3000}`) binds Render's injected
 `$PORT`. `healthCheckPath` is `/es` rather than `/`, because `/` issues a
 redirect and a health check that follows a 307 on every probe is noise.
 
+Validate the blueprint before applying it:
+
+```bash
+render blueprints validate ./render.yaml
+```
+
+This catches things the dashboard only tells you after a failed deploy. It
+is also account-aware: `plan: starter` fails with `need_payment_info` when
+the workspace has no payment method on file.
+
+**The service must be a Web Service, not a Static Site.** `middleware.ts`
+handles root locale negotiation and `app/api/contact/route.ts` is a dynamic
+route, so a static host would 404 the root URL and break the contact form
+entirely. There is no `output: 'export'` in `next.config.ts` and no publish
+directory to point at.
+
+**The plan is `free`,** which sleeps after roughly 15 minutes idle and makes
+the next visitor wait 30 to 50 seconds. That is fine while testing and wrong
+for a URL given to a reviewer or a prospect. Switching to `starter` is a
+one-line change in `render.yaml` plus a redeploy, once the account has a
+payment method.
+
 ### Custom domain
 
 `render.yaml` declares both `www.aikairos.co` and `aikairos.co` under

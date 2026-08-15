@@ -3,7 +3,13 @@ services:
     name: kairos-landing
     runtime: node
     region: oregon
-    plan: starter
+    # Free tier sleeps after about 15 minutes idle, so the first visitor after
+    # a quiet period waits roughly 30 to 50 seconds. Fine while testing, wrong
+    # for a link handed to a reviewer or a prospect. Switch to `starter` once
+    # there is a payment method on the account; it is a one-line change plus a
+    # redeploy, and nothing else here has to move.
+    plan: free
+    repo: https://github.com/kairos-ai-global/kairos-landing
     branch: main
     buildCommand: npm ci && npm run build
     startCommand: npm start
