@@ -50,14 +50,15 @@ export const es = {
       kicker: 'Tiempo real',
       title: 'El circuito de coaching en tiempo real',
       body: 'Medir después no cambia nada. Kairos cierra el circuito mientras la operación ocurre: la telemetría entra, el sistema la interpreta y devuelve una señal útil en el momento en que todavía sirve.',
+      visualLabel: 'en vivo',
     },
     {
       kicker: 'Infraestructura',
       title: 'Tu modelo, tu infraestructura',
       body: 'No toda operación puede mandar sus datos a una API pública. Diseñamos para inferencia privada desde el primer día, en tu nube o en tu propio hardware, con la misma calidad de resultado.',
+      visualLabel: 'tu infraestructura',
     },
   ],
-  visuals: { boundaryLabel: 'tu infraestructura', liveLabel: 'en vivo' },
   contact: {
     kicker: 'Hablemos',
     title: 'Cuéntanos qué estás construyendo.',

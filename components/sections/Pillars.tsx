@@ -4,9 +4,14 @@ import { TelemetryVisual } from './TelemetryVisual'
 import { PrivateVisual } from './PrivateVisual'
 import styles from './Pillars.module.css'
 
+// Array order is semantically load-bearing: it must line up positionally
+// with `content.pillars`. Index 0 is the real-time coaching pillar and
+// renders the telemetry card; index 1 is the infrastructure pillar and
+// renders the privacy card. A third pillar needs a third entry here, in
+// the same position, before the invariant check below will let it render.
 const VISUALS = [
-  (visuals: SiteContent['visuals']) => <TelemetryVisual liveLabel={visuals.liveLabel} />,
-  (visuals: SiteContent['visuals']) => <PrivateVisual boundaryLabel={visuals.boundaryLabel} />,
+  (visualLabel: string) => <TelemetryVisual liveLabel={visualLabel} />,
+  (visualLabel: string) => <PrivateVisual boundaryLabel={visualLabel} />,
 ]
 
 export function Pillars({ content }: { content: SiteContent }) {
@@ -26,7 +31,7 @@ export function Pillars({ content }: { content: SiteContent }) {
               key={pillar.title}
               className={`${styles.pillar} ${i % 2 === 1 ? styles.flip : ''}`}
             >
-              <Reveal>{renderVisual(content.visuals)}</Reveal>
+              <Reveal>{renderVisual(pillar.visualLabel)}</Reveal>
               <Reveal delay={100}>
                 <p className="kicker">{pillar.kicker}</p>
                 <h3>{pillar.title}</h3>

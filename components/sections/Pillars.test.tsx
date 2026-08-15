@@ -24,4 +24,25 @@ describe('Pillars', () => {
     expect(visuals.length).toBe(es.pillars.length)
     for (const v of visuals) expect(v).toHaveAttribute('aria-hidden', 'true')
   })
+
+  it('pairs each pillar label with its own visual, not the other one', () => {
+    const { container } = render(<Pillars content={es} />)
+    // Identify each card by its own CSS module class (the light "soft"
+    // telemetry card vs. the "dark" private card), not by DOM position,
+    // so a reordering of the VISUALS array cannot hide a mislabeled card.
+    const telemetryCard = container.querySelector('[data-visual][class*="soft"]')
+    const privateCard = container.querySelector('[data-visual][class*="dark"]')
+    expect(telemetryCard).toBeTruthy()
+    expect(privateCard).toBeTruthy()
+
+    // Pillar 0 (real-time coaching) supplies the live label to the
+    // telemetry card, not the boundary label.
+    expect(telemetryCard).toHaveTextContent(es.pillars[0].visualLabel)
+    expect(telemetryCard).not.toHaveTextContent(es.pillars[1].visualLabel)
+
+    // Pillar 1 (infrastructure) supplies the boundary label to the
+    // private/dark card, not the live label.
+    expect(privateCard).toHaveTextContent(es.pillars[1].visualLabel)
+    expect(privateCard).not.toHaveTextContent(es.pillars[0].visualLabel)
+  })
 })

@@ -18,8 +18,7 @@ export interface SiteContent {
     diagramLabel: string
     callouts: Array<{ title: string; body: string }>
   }
-  pillars: Array<{ kicker: string; title: string; body: string }>
-  visuals: { boundaryLabel: string; liveLabel: string }
+  pillars: Array<{ kicker: string; title: string; body: string; visualLabel: string }>
   contact: {
     kicker: string
     title: string

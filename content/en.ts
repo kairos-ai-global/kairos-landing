@@ -50,14 +50,15 @@ export const en = {
       kicker: 'Real time',
       title: 'The real-time coaching loop',
       body: 'Measuring afterwards changes nothing. Kairos closes the loop while the work is happening: telemetry arrives, the system reads it, and a useful signal comes back while it can still make a difference.',
+      visualLabel: 'live',
     },
     {
       kicker: 'Infrastructure',
       title: 'Your model, your infrastructure',
       body: 'Not every operation can send its data to a public API. We design for private inference from day one, in your cloud or on your own hardware, with no loss of quality.',
+      visualLabel: 'your infrastructure',
     },
   ],
-  visuals: { boundaryLabel: 'your infrastructure', liveLabel: 'live' },
   contact: {
     kicker: "Let's talk",
     title: 'Tell us what you are building.',
